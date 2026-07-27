@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLUORITE CRACKS</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-purple: #8a2be2;
+            --deep-purple: #2c003e;
+            --neon-pink: #ff1493;
+            --soft-pink: #ff69b4;
+            --bg-dark: #0f051d;
+            --card-bg: rgba(35, 10, 60, 0.75);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark), var(--deep-purple));
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        /* Card Container */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.4);
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Title Branding */
+        .brand-title {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--soft-pink), var(--primary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: #d8bfd8;
+            margin-bottom: 25px;
+        }
+
+        /* Form Inputs */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            color: var(--soft-pink);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            background: rgba(15, 5, 29, 0.6);
+            border: 1px solid rgba(255, 20, 147, 0.4);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-purple), var(--neon-pink));
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.6);
+        }
+
+        .btn-channel-1 {
+            background: rgba(37, 211, 102, 0.2);
+            border: 1px solid #25d366;
+            color: #25d366;
+        }
+
+        .btn-channel-2 {
+            background: rgba(37, 211, 102, 0.2);
+            border: 1px solid #25d366;
+            color: #25d366;
+        }
+
+        .btn-channel-1:hover, .btn-channel-2:hover {
+            background: #25d366;
+            color: #fff;
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 12px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        /* Main Dashboard (Hidden by default until login) */
+        #dashboard-section {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #d8bfd8;
+            margin: 15px 0 10px;
+            text-align: left;
+            font-weight: 600;
+            border-left: 3px solid var(--neon-pink);
+            padding-left: 8px;
+        }
+
+        .game-launch-btns {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-ff {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--soft-pink);
+            background: rgba(138, 43, 226, 0.2);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-ff:hover {
+            background: var(--primary-purple);
+        }
+
+        /* FLOATING ICON (For APK Overlay simulation) */
+        #floating-icon {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary-purple), var(--neon-pink));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.6);
+            cursor: pointer;
+            z-index: 9999;
+            border: 2px solid #fff;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 20, 147, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 20, 147, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 20, 147, 0); }
+        }
+
+        #floating-icon img {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* FLOATING MENU MODAL */
+        #floating-menu {
+            position: fixed;
+            top: 85px;
+            right: 20px;
+            width: 290px;
+            background: rgba(20, 8, 35, 0.95);
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--neon-pink);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            z-index: 9998;
+            display: none;
+            overflow: hidden;
+            animation: menuPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes menuPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .menu-header {
+            background: linear-gradient(90deg, var(--primary-purple), var(--neon-pink));
+            padding: 10px 15px;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-header span {
+            letter-spacing: 0.5px;
+        }
+
+        .menu-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .menu-body {
+            padding: 15px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        /* Toggle Item Style */
+        .cheat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 105, 180, 0.15);
+        }
+
+        .cheat-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #f3e5f5;
+        }
+
+        /* Custom Slider Toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #4a148c;
+            transition: .3s;
+            border-radius: 22px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--neon-pink);
+            box-shadow: 0 0 8px var(--neon-pink);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Trigger Icon (Visible when APK wrapper runs or inside browser) -->
+    <div id="floating-icon" onclick="toggleFloatingMenu()" title="Buka Menu Mod">
+        <i class="fa-solid fa-gamepad" style="font-size: 22px; color: #fff;"></i>
+    </div>
+
+    <!-- Floating Menu Overlay -->
+    <div id="floating-menu">
+        <div class="menu-header">
+            <span>FLUORITE CRACKS PANEL</span>
+            <button class="menu-close" onclick="toggleFloatingMenu()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="menu-body">
+            <!-- Item 1 -->
+            <div class="cheat-item">
+                <span class="cheat-name">AIMLOCK 90</span>
+                <label class="switch">
+                    <input type="checkbox" onchange="triggerCheat('AIMLOCK 90', this)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item 2 -->
+            <div class="cheat-item">
+                <span class="cheat-name">AIMBOT 100</span>
+                <label class="switch">
+                    <input type="checkbox" onchange="triggerCheat('AIMBOT 100', this)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item 3 -->
+            <div class="cheat-item">
+                <span class="cheat-name">ESP LINE</span>
+                <label class="switch">
+                    <input type="checkbox" onchange="triggerCheat('ESP LINE', this)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item 4 -->
+            <div class="cheat-item">
+                <span class="cheat-name">AIMSILENT</span>
+                <label class="switch">
+                    <input type="checkbox" onchange="triggerCheat('AIMSILENT', this)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item 5 -->
+            <div class="cheat-item">
+                <span class="cheat-name">AIMLEGIT</span>
+                <label class="switch">
+                    <input type="checkbox" onchange="triggerCheat('AIMLEGIT', this)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <!-- Item 6 -->
+            <div class="cheat-item">
+                <span class="cheat-name">BADAN HS 50%</span>
+                <label class="switch">
+                    <input type="checkbox" onchange="triggerCheat('BADAN HS 50%', this)">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="container">
+        <div class="glass-card">
+            
+            <!-- LOGIN SECTION -->
+            <div id="login-section">
+                <div class="brand-title">FLUORITE CRACKS</div>
+                <div class="brand-subtitle">Secure VIP Panel & Mod Menu</div>
+
+                <div class="error-msg" id="error-message">Username atau Password salah!</div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password">
+                </div>
+
+                <button class="btn btn-primary" onclick="handleLogin()">
+                    <i class="fa-solid fa-right-to-bracket"></i> LOGIN
+                </button>
+
+                <div class="section-title">CHANNELS</div>
+                <a href="https://whatsapp.com/channel/0029VbCeE8n65yDEcAG8mW2w" target="_blank" class="btn btn-channel-1">
+                    <i class="fa-brands fa-whatsapp"></i> Channel 1 (WhatsApp)
+                </a>
+                <a href="https://whatsapp.com/channel/0029Vb7EyrQLikg8sMB5MR3b" target="_blank" class="btn btn-channel-2">
+                    <i class="fa-brands fa-whatsapp"></i> Channel 2 (WhatsApp)
+                </a>
+            </div>
+
+            <!-- DASHBOARD SECTION (After Successful Login) -->
+            <div id="dashboard-section">
+                <div class="brand-title">FLUORITE CRACKS</div>
+                <div class="brand-subtitle">Welcome, Panzy! Status: <span style="color:#00ffcc;">ACTIVE VIP</span></div>
+
+                <div class="section-title">LAUNCH FREE FIRE</div>
+                <div class="game-launch-btns">
+                    <button class="btn-ff" onclick="launchGame('ff_normal')">
+                        <i class="fa-solid fa-gamepad"></i> FF Biasa
+                    </button>
+                    <button class="btn-ff" onclick="launchGame('ff_max')">
+                        <i class="fa-solid fa-gamepad"></i> FF MAX
+                    </button>
+                </div>
+
+                <div class="section-title">COMMUNITY CHANNELS</div>
+                <a href="https://whatsapp.com/channel/0029VbCeE8n65yDEcAG8mW2w" target="_blank" class="btn btn-channel-1">
+                    <i class="fa-brands fa-whatsapp"></i> Channel 1
+                </a>
+                <a href="https://whatsapp.com/channel/0029Vb7EyrQLikg8sMB5MR3b" target="_blank" class="btn btn-channel-2">
+                    <i class="fa-brands fa-whatsapp"></i> Channel 2
+                </a>
+
+                <button class="btn btn-primary" style="margin-top: 15px; background: rgba(255,0,0,0.3); border: 1px solid red;" onclick="handleLogout()">
+                    <i class="fa-solid fa-power-off"></i> Logout
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Login Logic
+        function handleLogin() {
+            const userIn = document.getElementById('username').value.trim();
+            const passIn = document.getElementById('password').value.trim();
+            const errBox = document.getElementById('error-message');
+
+            // Cek kredensial yang diminta
+            if (userIn === "Panzy" && passIn === "PlouriteFreePanzyMods") {
+                errBox.style.display = "none";
+                document.getElementById('login-section').style.display = "none";
+                document.getElementById('dashboard-section').style.display = "block";
+            } else {
+                errBox.style.display = "block";
+            }
+        }
+
+        // Logout Logic
+        function handleLogout() {
+            document.getElementById('dashboard-section').style.display = "none";
+            document.getElementById('login-section').style.display = "block";
+            document.getElementById('username').value = "";
+            document.getElementById('password').value = "";
+        }
+
+        // Toggle Floating Menu Mod
+        function toggleFloatingMenu() {
+            const menu = document.getElementById('floating-menu');
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+
+        // Fungsi ketika tombol cheat di-on/off-kan
+        function triggerCheat(featureName, element) {
+            if (element.checked) {
+                console.log(featureName + " Diaktifkan");
+                // Integrasikan fungsi native jika dibungkus Webview APK (misal: Android.enableCheat(featureName))
+            } else {
+                console.log(featureName + " Dimatikan");
+            }
+        }
+
+        // Tombol Peluncur Free Fire (Normal & MAX)
+        function launchGame(type) {
+            if (type === 'ff_normal') {
+                // URI Scheme umum untuk Free Fire Normal
+                window.location.href = "intent://#Intent;package=com.dts.freefireth;end;";
+                setTimeout(() => {
+                    alert("Mengarahkan ke Free Fire...");
+                }, 500);
+            } else if (type === 'ff_max') {
+                // URI Scheme umum untuk Free Fire MAX
+                window.location.href = "intent://#Intent;package=com.dts.freefiremax;end;";
+                setTimeout(() => {
+                    alert("Mengarahkan ke Free Fire MAX...");
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
